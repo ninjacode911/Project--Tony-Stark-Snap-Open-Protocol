@@ -214,6 +214,7 @@ python setup_startup.py uninstall
 | `double_snap_window` | `1.0` | Maximum seconds between two snaps to count as a double-snap |
 | `min_snap_interval` | `0.25` | Minimum seconds between registered snaps (debounce filter) |
 | `cooldown` | `10` | Seconds to ignore snaps after a successful launch trigger |
+| `input_device` | `null` | Microphone name to listen on (e.g. `"Microphone Array MME"`); `null` uses the system default |
 
 ---
 

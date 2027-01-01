@@ -57,6 +57,7 @@ def run_listener(config: dict) -> None:
         double_snap_window=detection["double_snap_window"],
         min_snap_interval=detection["min_snap_interval"],
         cooldown=detection["cooldown"],
+        input_device=detection.get("input_device"),
     )
 
     def on_trigger() -> None:
@@ -104,6 +105,7 @@ def run_calibration(config: dict) -> None:
         double_snap_window=detection["double_snap_window"],
         min_snap_interval=0.15,
         cooldown=999,
+        input_device=detection.get("input_device"),
     )
     detector.on_snap(on_snap)
 

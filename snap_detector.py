@@ -19,6 +19,7 @@ class SnapDetector:
         double_snap_window: float = 1.0,
         min_snap_interval: float = 0.25,
         cooldown: float = 10.0,
+        input_device: str | None = None,
     ) -> None:
         self.threshold = threshold
         self.sample_rate = sample_rate
@@ -26,6 +27,7 @@ class SnapDetector:
         self.double_snap_window = double_snap_window
         self.min_snap_interval = min_snap_interval
         self.cooldown = cooldown
+        self.input_device = input_device
 
         self._first_snap_time: float | None = None
         self._last_snap_time: float = 0.0
@@ -98,10 +100,21 @@ class SnapDetector:
                 # Too slow — treat this as a new first snap
                 self._first_snap_time = current_time
 
+    def _resolve_device(self) -> int | None:
+        """Return the configured microphone's index, or None for the system default."""
+        if self.input_device is None:
+            return None
+        try:
+            return int(sd.query_devices(self.input_device, "input")["index"])
+        except ValueError as e:
+            print(f"  [WARN] Input device unavailable, using system default: {e}")
+            return None
+
     def start(self) -> None:
         """Start listening for snaps. Blocks until stop() is called."""
         self._running = True
         self._stream = sd.InputStream(
+            device=self._resolve_device(),
             callback=self._audio_callback,
             samplerate=self.sample_rate,
             channels=1,

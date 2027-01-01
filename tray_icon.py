@@ -33,6 +33,7 @@ def run_with_tray(config: dict) -> None:
         double_snap_window=detection["double_snap_window"],
         min_snap_interval=detection["min_snap_interval"],
         cooldown=detection["cooldown"],
+        input_device=detection.get("input_device"),
     )
 
     icon: pystray.Icon | None = None

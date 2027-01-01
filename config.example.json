@@ -23,6 +23,7 @@
         "chunk_size": 1024,
         "double_snap_window": 1.0,
         "min_snap_interval": 0.25,
-        "cooldown": 10
+        "cooldown": 10,
+        "input_device": null
     }
 }
